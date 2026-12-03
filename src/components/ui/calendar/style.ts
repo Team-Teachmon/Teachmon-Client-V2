@@ -289,13 +289,17 @@ export const DaysGrid = styled.div`
   }
 `
 
-export const DayCell = styled.div<{ isSelected?: boolean; isInteractive?: boolean }>`
+const PAST_DAY_BACKGROUND = '#F5F5F5'
+const PAST_DAY_HOVER_BACKGROUND = '#EFEFEF'
+
+export const DayCell = styled.div<{ isSelected?: boolean; isInteractive?: boolean; isPast?: boolean }>`
   display: flex;
   flex-direction: column;
   width: calc(100% / 7);
   height: var(--calendar-row-height);
   padding: 10px;
-  background: ${({ isSelected }) => (isSelected ? 'rgba(0, 133, 255, 0.1)' : colors.background)};
+  background: ${({ isSelected, isPast }) =>
+    isSelected ? 'rgba(0, 133, 255, 0.1)' : isPast ? PAST_DAY_BACKGROUND : colors.background};
   border: 1px solid #E8E8E8;
   cursor: ${({ isInteractive }) => (isInteractive ? 'pointer' : 'default')};
   transition: background 0.15s;
@@ -303,11 +307,11 @@ export const DayCell = styled.div<{ isSelected?: boolean; isInteractive?: boolea
   z-index: 1;
 
   &:hover {
-    background: ${({ isSelected, isInteractive }) => {
+    background: ${({ isSelected, isInteractive, isPast }) => {
     if (!isInteractive) {
-      return isSelected ? 'rgba(0, 133, 255, 0.1)' : colors.background
+      return isSelected ? 'rgba(0, 133, 255, 0.1)' : isPast ? PAST_DAY_BACKGROUND : colors.background
     }
-    return isSelected ? 'rgba(0, 133, 255, 0.15)' : '#FAFAFA'
+    return isSelected ? 'rgba(0, 133, 255, 0.15)' : isPast ? PAST_DAY_HOVER_BACKGROUND : '#FAFAFA'
   }};
   }
 
