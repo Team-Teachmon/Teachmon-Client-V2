@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react'
-import { startOfDay } from 'date-fns'
 import type { CalendarEvent, CalendarRangeEvent, LegendItem, DayInfo, CalendarProps } from '@/types/calendar'
 import { useCalendar, useDragSelect } from '@/hooks/useCalendar'
 import { DAYS_OF_WEEK, LEFT_DOUBLE_ARROW, RIGHT_DOUBLE_ARROW, getDayType } from '@/utils/calendar'
@@ -43,7 +42,6 @@ export default function Calendar({
   const nextMonthNum = month === 12 ? 1 : month + 1
   const calendarRows = Math.ceil(calendarDays.length / 7)
   const isInteractive = selectable || exchangeMode || !!onDateClick || !!onEventClick
-  const today = startOfDay(new Date())
 
   const updatePopoverPosition = (rect: DOMRect) => {
     if (!containerRef.current) return
@@ -190,7 +188,7 @@ export default function Calendar({
                   key={index}
                   isSelected={isInDragRange}
                   isInteractive={isInteractive}
-                  isPast={date < today}
+                  isOtherMonth={!isCurrentMonth}
                   onMouseDown={() => handleMouseDown(date)}
                   onMouseEnter={() => handleMouseEnter(date)}
                   onClick={(e) => {
