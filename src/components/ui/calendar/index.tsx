@@ -188,6 +188,7 @@ export default function Calendar({
                   key={index}
                   isSelected={isInDragRange}
                   isInteractive={isInteractive}
+                  isOtherMonth={!isCurrentMonth}
                   onMouseDown={() => handleMouseDown(date)}
                   onMouseEnter={() => handleMouseEnter(date)}
                   onClick={(e) => {
